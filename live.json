@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-11-29T13:59:35.183Z",
+  "generated_at": "2026-11-30T16:39:53.977Z",
   "repos": {
     "syalia-srl/beaver": {
       "desc": "All-in-one, pure-python, embedded database for relational data, documents, vectors, graphs, and events based on SQlite.",
-      "lang": "Python",
+      "lang": "Rust",
       "stars": 38,
       "forks": 12
     },
