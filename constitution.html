@@ -41,7 +41,7 @@ table{width:100%;border-collapse:collapse;font-size:.9em}td,th{padding:.65rem;ve
 <h2 id="verifying-a-revision-and-challenging-its-verifier">Verifying a revision and challenging its verifier</h2>
 <p>Evaluate every article on the exact candidate and in the relevant event context. An ordinary merge can satisfy a release-only implication vacuously if the verifier establishes that the event is an ordinary merge. At publication, evaluate the consequent against the release artifact. Missing event data, missing measurements and unavailable checks leave a required verdict unknown. Hold the affected admission or publication until its verdict is established.</p>
 <p>For <strong>each relevant article</strong>, the merging agent must demonstrate that a change which violates the article is caught. Relevance includes changes to the promise’s inputs, discovery rules, delegated specifications, checkers, packaging and event detection. A new public module makes Manual §1 relevant even on an ordinary merge. Exercise its verifier in release context on that candidate.</p>
-<p>Every PR description supplies enough detail for a second person or agent to reproduce the experiment:</p>
+<p>The PR author writes a recipe for each relevant article in the PR description and links the evidence. The recipe identifies the candidate edit, the verifier invocation, and the precise rejection the merging agent should reproduce.</p>
 <table>
 <thead>
 <tr class="header">
@@ -82,16 +82,21 @@ table{width:100%;border-collapse:collapse;font-size:.9em}td,th{padding:.65rem;ve
 <span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>its verifier, observed baseline and reproducible mutation. Treat deletion</span>
 <span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>of an existing constitution as an amendment.</span>
 <span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>Every PR must identify relevant articles. For each, describe exactly how</span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>to mutate the candidate, run its verifier, observe the intended rejection</span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>and find the evidence. Explain an empty list. Before merging, independently</span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>check relevance, verify the final candidate, reproduce the mutations in a</span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>disposable copy and record the results. Recheck a changed candidate.</span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>Surface unknowns and hold any admission that requires the missing verdict.</span>
-<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>Only a human may ratify constitutional text. Verifier changes follow</span>
-<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>ordinary review unless the constitution says otherwise. Escalate ambiguous</span>
-<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>wording with a concrete case. Consult https://apiad.net/constitution.md</span>
-<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>for adoption and article-writing guidance.</span></code></pre></div>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>As PR author, list the relevant article IDs in the PR description and</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>explain their relevance. For each, give the exact edit that creates a</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>violation, the command to run, the expected rejection, and a link to</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>the evidence. Explain an empty list.</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>As merging agent, independently check the author&#39;s list against the</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>final candidate, verify every article, and reproduce each relevant</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>mutation in a disposable copy. Confirm the named article rejects the</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>mutation for the stated reason. Link your results to the PR and rerun</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>against a changed candidate. Surface unknowns and hold admission when</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>a required verdict is missing.</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>Only a human may ratify constitutional text. Verifier changes follow</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>ordinary review unless the constitution says otherwise. Escalate ambiguous</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>wording with a concrete case. Consult https://apiad.net/constitution.md</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>for adoption and article-writing guidance.</span></code></pre></div>
 <p>The public guide can evolve. The text ratified in each repository remains the authority for that repository.</p>
 </main></body></html>

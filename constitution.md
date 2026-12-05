@@ -34,7 +34,7 @@ Evaluate every article on the exact candidate and in the relevant event context.
 
 For **each relevant article**, the merging agent must demonstrate that a change which violates the article is caught. Relevance includes changes to the promise’s inputs, discovery rules, delegated specifications, checkers, packaging and event detection. A new public module makes Manual §1 relevant even on an ordinary merge. Exercise its verifier in release context on that candidate.
 
-Every PR description supplies enough detail for a second person or agent to reproduce the experiment:
+The PR author writes a recipe for each relevant article in the PR description and links the evidence. The recipe identifies the candidate edit, the verifier invocation, and the precise rejection the merging agent should reproduce.
 
 | Article and relevance | Exact mutation | Invocation and expected rejection | Evidence |
 | --- | --- | --- | --- |
@@ -70,12 +70,17 @@ processes and usage expectations. Propose one article per branch with
 its verifier, observed baseline and reproducible mutation. Treat deletion
 of an existing constitution as an amendment.
 
-Every PR must identify relevant articles. For each, describe exactly how
-to mutate the candidate, run its verifier, observe the intended rejection
-and find the evidence. Explain an empty list. Before merging, independently
-check relevance, verify the final candidate, reproduce the mutations in a
-disposable copy and record the results. Recheck a changed candidate.
-Surface unknowns and hold any admission that requires the missing verdict.
+As PR author, list the relevant article IDs in the PR description and
+explain their relevance. For each, give the exact edit that creates a
+violation, the command to run, the expected rejection, and a link to
+the evidence. Explain an empty list.
+
+As merging agent, independently check the author's list against the
+final candidate, verify every article, and reproduce each relevant
+mutation in a disposable copy. Confirm the named article rejects the
+mutation for the stated reason. Link your results to the PR and rerun
+against a changed candidate. Surface unknowns and hold admission when
+a required verdict is missing.
 
 Only a human may ratify constitutional text. Verifier changes follow
 ordinary review unless the constitution says otherwise. Escalate ambiguous
