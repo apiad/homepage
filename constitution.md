@@ -18,9 +18,11 @@ Each repository keeps a short, human-ratified `CONSTITUTION.md` at its root. Its
 
 Start with a change the maintainer would reject. Describe the affected artifact, the event or population in scope, and the observable property. Give the article an ID that will still identify it after another article is inserted. Keep operational details in the verifier unless the choice of tool is itself a commitment.
 
-> **Manual §1.** At package publication, every module listed in the package’s public export manifest must have a distinct page reachable from the index of the manual shipped with that package.
+> **Manual §1.** At package publication, every module listed in the package’s public export manifest must have a distinct page reachable from the index of the shipped manual. Each page must name its module and list its public exports as declared in the package manifest.
 
 This wording delegates the definition of public modules to a named manifest. It works if that is how the project actually defines its public API. If users can import additional supported modules, investigate that discrepancy before ratification. A verifier should discover modules from the package and pages from the built manual. Starting both inventories from the manual would let a missing module disappear from both sides.
+
+This example commits to a particular inventory and minimum page contents. If maintainers intend to guarantee usage examples or behavioral descriptions, define those requirements and their checks before ratifying them.
 
 Other articles require different judgments:
 
@@ -42,13 +44,15 @@ The PR author writes a recipe for each relevant article in the PR description an
 
 The merging agent independently checks the list of relevant articles, runs the checks on the final candidate and reproduces the mutations. An unrelated error leaves the demonstration incomplete. Record the evidence in a place the PR links to. For zero relevant articles, explain why. Repeat verification if the merge candidate changes. Never merge the deliberate mutation.
 
-A mutation demonstrates sensitivity to a particular violation. To judge whether the checker faithfully interprets the text, also try a permitted case the checker might reject. If clear wording settles a discrepancy, repair the verifier under ordinary review. If two reasonable readings produce different verdicts, present both cases to the maintainer. The constitution may explicitly require additional approval for a particular verifier.
+A verifier change, including a change to the inputs it observes, makes every article whose verdict it can affect relevant. Show a permitted case the changed checker accepts and a violating case it rejects. For a claim over a population, also challenge discovery or the denominator. For example, leave French on the supported-language list but remove the entire French translation directory. A checker that discovers languages only from existing directories will miss the omission.
+
+A mutation demonstrates sensitivity to a particular violation. To judge whether the checker faithfully interprets the text, exercise a representative permitted case the checker might reject for each relevant article. If clear wording settles a discrepancy, repair the verifier under ordinary review. If two reasonable readings produce different verdicts, present both cases to the maintainer. The constitution may explicitly require additional approval for a particular verifier.
 
 ## Amending the constitution
 
-The human must authorize the exact change to constitutional text, including deletion and replacement. The amendment command should show the proposed diff and obtain evidence of human approval. One implementation signs the repository identity and the old and new text digests with a maintainer-controlled key. That approval can survive squash merging the text together with its verifier. Editing the approved text requires fresh approval.
+The human must authorize the exact change to constitutional text, including deletion and replacement. Show the proposed diff and its effect on the candidate. Identify behavior the old text forbids that the new text permits, including any such change landing with the amendment. Obtain human approval of the exact text through the amendment command. One implementation signs the repository identity and the old and new text digests with a maintainer-controlled key. That approval can survive squash merging the text together with its verifier. Editing the approved text requires fresh approval.
 
-Enforce authorization independently of the files and credentials an agent can change. Protect the admission rule, recognized approvers and signing credentials. A local Git hook provides feedback; the protected admission point enforces the decision. Rehearse the failure case with the local hook absent. A verifier change follows ordinary review unless a constitutional article gives it stronger protection.
+For an amendment, the gate must validate the exact old-to-new transition using the previously trusted authority. For initial adoption, the maintainer establishes that authority independently. Enforce authorization independently of the files and credentials an agent can change. Protect the admission rule, recognized approvers and signing credentials. A local Git hook provides feedback; the protected admission point enforces the decision. Rehearse the failure case with the local hook absent. A verifier change follows ordinary review unless a constitutional article gives it stronger protection.
 
 ## Section to place in AGENTS.md
 
@@ -59,7 +63,13 @@ Copy this section and fill in the repository’s actual commands during adoption
 
 Read the root CONSTITUTION.md before planning a change. Every revision
 admitted to main must verify under its own constitution. Evaluate each
-article when its stated condition applies, including at release.
+article in its stated context. At publication, check release claims
+against the actual artifact being published. Hold the merge or
+publication if its required verdict is unknown.
+
+Check history before declaring first adoption. A previously ratified
+constitution retains its amendment procedure for deletion, replacement
+or restoration.
 
 On first adoption, establish a human-ratified constitution, an amendment
 command, a verification command, local Git hooks and an independently
@@ -67,25 +77,29 @@ protected admission check. Demonstrate authorized and unauthorized
 amendments and a check that catches a deliberate violation. In an empty
 repo this completes adoption. In an existing repo also audit the product,
 processes and usage expectations. Propose one article per branch with
-its verifier, observed baseline and reproducible mutation. Treat deletion
-of an existing constitution as an amendment.
+its verifier, observed baseline and reproducible mutation.
 
 As PR author, list the relevant article IDs in the PR description and
 explain their relevance. For each, give the exact edit that creates a
 violation, the command to run, the expected rejection, and a link to
-the evidence. Explain an empty list.
+the evidence. Explain an empty list. Changes to checkers, configuration,
+inputs, discovery or event detection make every affected article relevant.
 
 As merging agent, independently check the author's list against the
 final candidate, verify every article, and reproduce each relevant
 mutation in a disposable copy. Confirm the named article rejects the
-mutation for the stated reason. Link your results to the PR and rerun
-against a changed candidate. Surface unknowns and hold admission when
-a required verdict is missing.
+mutation for the stated reason. Also exercise a permitted case the
+verifier could wrongly reject. For a population-wide claim, challenge
+how the verifier discovers the required members. Link results to the
+PR and rerun against a changed candidate.
 
-Only a human may ratify constitutional text. Verifier changes follow
-ordinary review unless the constitution says otherwise. Escalate ambiguous
-wording with a concrete case. Consult https://apiad.net/constitution.md
-for adoption and article-writing guidance.
+Only a human may ratify constitutional text. Show what an amendment
+would allow in this candidate. The protected gate must verify approval
+of the exact old and new text under the previously trusted authority.
+Verifier changes follow ordinary review unless an article says otherwise.
+Escalate ambiguous wording with a concrete case. The public guide at
+https://apiad.net/constitution.md is advisory. Record the version used
+at adoption; later guide revisions cannot change local obligations.
 ```
 
 The public guide can evolve. The text ratified in each repository remains the authority for that repository.
