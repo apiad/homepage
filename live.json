@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T05:46:33.505Z",
+  "generated_at": "2026-12-05T14:04:21.697Z",
   "repos": {
     "syalia-srl/beaver": {
       "desc": "All-in-one, pure-python, embedded database for relational data, documents, vectors, graphs, and events based on SQlite.",
@@ -48,7 +48,7 @@
     {
       "title": "Exploiting discourse structure of traditional digital media to enhance automatic fake news detection",
       "year": 2020,
-      "citations": 45,
+      "citations": 46,
       "authors": [
         "Alba Bonet-Jover",
         "Alejandro Piad-Morffis",
