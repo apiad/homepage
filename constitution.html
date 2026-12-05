@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Constitutional software engineering · apiad.net</title>
+<link rel="alternate" type="text/markdown" href="constitution.md">
+<style>
+:root{color-scheme:dark;--bg:#0b0f0e;--ink:#e8efe8;--muted:#a9b5af;--line:#364139;--amber:#e3b864}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 system-ui,sans-serif}
+header,main{max-width:62rem;margin:auto;padding:0 clamp(1.1rem,5vw,4rem)}header{display:flex;justify-content:space-between;align-items:center;padding-block:1rem;border-bottom:1px solid var(--line);font:0.9rem/1.5 ui-monospace,monospace}
+a{color:var(--amber);text-underline-offset:.2em}a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+main{padding-bottom:4rem}h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.13;text-wrap:balance}h1{font-size:clamp(2.6rem,6vw,4.4rem);max-width:18ch;margin:1em 0 .45em}h2{font-size:clamp(1.8rem,4vw,2.4rem);margin:2em 0 .5em;padding-top:.7em;border-top:1px solid var(--line)}
+li{margin-block:.65em}blockquote,pre{background:#131b17;margin:1rem 0;padding:1rem 1.25rem;border-left:3px solid var(--amber)}blockquote p{margin:0}code{font:0.9em/1.55 ui-monospace,monospace}pre{white-space:pre-wrap;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;font-size:.9em}td,th{padding:.65rem;vertical-align:top;text-align:left;border-bottom:1px solid var(--line)}th{color:var(--amber)}
+@media(max-width:600px){table,tbody,tr,td{display:block}thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}td::before{content:attr(data-label);display:block;color:var(--amber);font-weight:bold}}
+</style></head>
+<body><header><a href="/">apiad.net</a><a href="constitution.md">Plain text for agents</a></header><main><h1 id="constitutional-software-engineering">Constitutional software engineering</h1>
+<p>Give an agent working in your repository this prompt:</p>
+<blockquote>
+<p>Read <a href="https://apiad.net/constitution.md">https://apiad.net/constitution.md</a> and help me bootstrap constitutional software engineering in this repo.</p>
+</blockquote>
+<p>Each repository keeps a short, human-ratified <code>CONSTITUTION.md</code> at its root. Its chapters contain articles with stable identifiers. Each article states a claim, the circumstances in which it must hold, and enough definitions to decide what would violate it. Every revision admitted to the repository’s main branch must be verifiable and verified under the constitution in <strong>that revision</strong>. Work on branches may be incomplete. An article about publication also applies when the repository actually publishes a release.</p>
+<h2 id="when-an-agent-receives-that-prompt">When an agent receives that prompt</h2>
+<ol type="1">
+<li><strong>Inspect the repository.</strong> Read its agent instructions. Identify the main branch or equivalent, merge procedure, release entry points, existing checks, and who controls admission. Check history for a prior constitution. Restore or amend an existing adoption through its established procedure. A deleted constitution still has an approval history.</li>
+<li><strong>Set up adoption.</strong> Draft the root constitution, add the agent instructions below, and wire an amendment command (for example, <code>make constitution</code>) and a verification command into the repository’s existing tools. Install local Git hooks for early feedback and configure an independently protected check at the point where a revision can enter main. Reuse an existing task runner, such as Rift, when available. Record the actual commands and how a fresh clone installs the hooks.</li>
+<li><strong>Establish authority with the maintainer.</strong> Ask the human to ratify the exact initial text and establish the trusted approval mechanism. Rehearse a permitted amendment, an unauthorized edit, and a passing and failing article check on a disposable candidate. Show the observed outcomes. If the agent lacks access to configure protection, identify the exact setting the maintainer must change and leave adoption pending until it works.</li>
+<li><strong>For an empty repository, finish here.</strong> A working constitution and amendment and verification procedures are sufficient. Use a disposable fixture to exercise a checker before there are product articles. Let project commitments emerge from the work.</li>
+<li><strong>For an existing repository, audit it as well.</strong> Inspect the shipped product, documentation, build, review, release and usage evidence. Group candidates under chapters that make sense there, such as frontend, backend, manual, release process, or developer test performance. For each candidate record what currently holds, what evidence supports an expected promise, and any observed gap. Propose <strong>one article at a time on a fresh branch</strong>, with its verifier, baseline result, mutation and PR evidence. A failing baseline is a finding. Keep the proposal open until its wording is resolved, its verification passes, and the maintainer approves it.</li>
+</ol>
+<h2 id="writing-an-article">Writing an article</h2>
+<p>Start with a change the maintainer would reject. Describe the affected artifact, the event or population in scope, and the observable property. Give the article an ID that will still identify it after another article is inserted. Keep operational details in the verifier unless the choice of tool is itself a commitment.</p>
+<blockquote>
+<p><strong>Manual §1.</strong> At package publication, every module listed in the package’s public export manifest must have a distinct page reachable from the index of the manual shipped with that package.</p>
+</blockquote>
+<p>This wording delegates the definition of public modules to a named manifest. It works if that is how the project actually defines its public API. If users can import additional supported modules, investigate that discrepancy before ratification. A verifier should discover modules from the package and pages from the built manual. Starting both inventories from the manual would let a missing module disappear from both sides.</p>
+<p>Other articles require different judgments:</p>
+<ul>
+<li><strong>Frontend.</strong> A requirement to use colors from the design spec delegates palette changes to that spec. Name the spec and compare versions from the same revision. If inline CSS is independently forbidden, give that promise its own article and define which source or rendered styles it covers.</li>
+<li><strong>Release coverage.</strong> For “100% coverage,” define lines or branches, the code included in the denominator, and allowed exclusions. Try removing a shipped module from coverage collection. The verifier should catch the incomplete inventory.</li>
+<li><strong>Developer experience.</strong> For “p95 below 30 seconds,” define which test invocations count, the runner, window, percentile convention, timeouts, missing runs and first-window behavior. Specify when the measurement governs admission. Surface an unmeasurable claim with the precise observation or decision it needs.</li>
+</ul>
+<h2 id="verifying-a-revision-and-challenging-its-verifier">Verifying a revision and challenging its verifier</h2>
+<p>Evaluate every article on the exact candidate and in the relevant event context. An ordinary merge can satisfy a release-only implication vacuously if the verifier establishes that the event is an ordinary merge. At publication, evaluate the consequent against the release artifact. Missing event data, missing measurements and unavailable checks leave a required verdict unknown. Hold the affected admission or publication until its verdict is established.</p>
+<p>For <strong>each relevant article</strong>, the merging agent must demonstrate that a change which violates the article is caught. Relevance includes changes to the promise’s inputs, discovery rules, delegated specifications, checkers, packaging and event detection. A new public module makes Manual §1 relevant even on an ordinary merge. Exercise its verifier in release context on that candidate.</p>
+<p>Every PR description supplies enough detail for a second person or agent to reproduce the experiment:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Article and relevance</th>
+<th>Exact mutation</th>
+<th>Invocation and expected rejection</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Article and relevance">Manual §1. This PR exports a new module.</td>
+<td data-label="Exact mutation">In a disposable checkout, remove that module’s manual page and navigation entry. Keep the module exported.</td>
+<td data-label="Invocation and expected rejection">Give the project’s actual build and verification commands. The rebuilt package must fail Manual §1 and identify the undocumented module.</td>
+<td data-label="Evidence">Link the candidate identity, passing baseline and failing mutated run.</td>
+</tr>
+</tbody>
+</table>
+<p>The merging agent independently checks the list of relevant articles, runs the checks on the final candidate and reproduces the mutations. An unrelated error leaves the demonstration incomplete. Record the evidence in a place the PR links to. For zero relevant articles, explain why. Repeat verification if the merge candidate changes. Never merge the deliberate mutation.</p>
+<p>A mutation demonstrates sensitivity to a particular violation. To judge whether the checker faithfully interprets the text, also try a permitted case the checker might reject. If clear wording settles a discrepancy, repair the verifier under ordinary review. If two reasonable readings produce different verdicts, present both cases to the maintainer. The constitution may explicitly require additional approval for a particular verifier.</p>
+<h2 id="amending-the-constitution">Amending the constitution</h2>
+<p>The human must authorize the exact change to constitutional text, including deletion and replacement. The amendment command should show the proposed diff and obtain evidence of human approval. One implementation signs the repository identity and the old and new text digests with a maintainer-controlled key. That approval can survive squash merging the text together with its verifier. Editing the approved text requires fresh approval.</p>
+<p>Enforce authorization independently of the files and credentials an agent can change. Protect the admission rule, recognized approvers and signing credentials. A local Git hook provides feedback; the protected admission point enforces the decision. Rehearse the failure case with the local hook absent. A verifier change follows ordinary review unless a constitutional article gives it stronger protection.</p>
+<h2 id="section-to-place-in-agentsmd">Section to place in AGENTS.md</h2>
+<p>Copy this section and fill in the repository’s actual commands during adoption.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">## Constitutional software engineering</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>Read the root CONSTITUTION.md before planning a change. Every revision</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>admitted to main must verify under its own constitution. Evaluate each</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>article when its stated condition applies, including at release.</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>On first adoption, establish a human-ratified constitution, an amendment</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>command, a verification command, local Git hooks and an independently</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>protected admission check. Demonstrate authorized and unauthorized</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>amendments and a check that catches a deliberate violation. In an empty</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>repo this completes adoption. In an existing repo also audit the product,</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>processes and usage expectations. Propose one article per branch with</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>its verifier, observed baseline and reproducible mutation. Treat deletion</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>of an existing constitution as an amendment.</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>Every PR must identify relevant articles. For each, describe exactly how</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>to mutate the candidate, run its verifier, observe the intended rejection</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>and find the evidence. Explain an empty list. Before merging, independently</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>check relevance, verify the final candidate, reproduce the mutations in a</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>disposable copy and record the results. Recheck a changed candidate.</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>Surface unknowns and hold any admission that requires the missing verdict.</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>Only a human may ratify constitutional text. Verifier changes follow</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>ordinary review unless the constitution says otherwise. Escalate ambiguous</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>wording with a concrete case. Consult https://apiad.net/constitution.md</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>for adoption and article-writing guidance.</span></code></pre></div>
+<p>The public guide can evolve. The text ratified in each repository remains the authority for that repository.</p>
+</main></body></html>
