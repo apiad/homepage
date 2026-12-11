@@ -1,11 +1,23 @@
 {
-  "generated_at": "2026-12-10T20:39:17.224Z",
+  "generated_at": "2026-12-11T21:45:27.866Z",
   "repos": {
     "syalia-srl/beaver": {
       "desc": "All-in-one, pure-python, embedded database for relational data, documents, vectors, graphs, and events based on SQlite.",
       "lang": "Python",
       "stars": 38,
       "forks": 12
+    },
+    "apiad/codesmells": {
+      "desc": "",
+      "lang": "Python",
+      "stars": 0,
+      "forks": 0
+    },
+    "apiad/illiterate": {
+      "desc": "Unobtrusive literate programming experience for pragmatists",
+      "lang": "Rust",
+      "stars": 20,
+      "forks": 3
     },
     "gia-uh/argo": {
       "desc": "Agent-based Reasoning, Governance, and Orchestration",
@@ -29,18 +41,6 @@
       "desc": "A Python library for context engineering.",
       "lang": "Python",
       "stars": 5,
-      "forks": 3
-    },
-    "apiad/codesmells": {
-      "desc": "",
-      "lang": "Python",
-      "stars": 0,
-      "forks": 0
-    },
-    "apiad/illiterate": {
-      "desc": "Unobtrusive literate programming experience for pragmatists",
-      "lang": "Rust",
-      "stars": 20,
       "forks": 3
     }
   },
@@ -102,7 +102,7 @@
     {
       "title": "Evolution strategies with thresheld convergence",
       "year": 2015,
-      "citations": 26,
+      "citations": 25,
       "authors": [
         "Alejandro Piad-Morffis",
         "Suilán Estévez-Velarde",
@@ -146,7 +146,7 @@
     {
       "title": "Differential evolution with thresheld convergence",
       "year": 2013,
-      "citations": 22,
+      "citations": 21,
       "authors": [
         "Antonio Bolufé-Röhler",
         "Suilán Estévez-Velarde",
@@ -161,7 +161,7 @@
     {
       "title": "Applying Human-in-the-Loop to construct a dataset for determining content reliability to combat fake news",
       "year": 2023,
-      "citations": 18,
+      "citations": 19,
       "authors": [
         "Alba Bonet-Jover",
         "Robiert Sepúlveda-Torres",
@@ -201,23 +201,9 @@
         "Alejandro Piad-Morffis",
         "Julio Villena-Román"
       ],
-      "venue": "RUA, Repositorio Institucional de la Universidad de Alicante (Universidad de Alicante)",
+      "venue": "Procesamiento del lenguaje natural",
       "type": "article",
       "url": "https://doi.org/10.26342/2019-62-9"
-    },
-    {
-      "title": "A General-Purpose Annotation Model for Knowledge Discovery: Case Study in",
-      "year": 2019,
-      "citations": 9,
-      "authors": [
-        "Alejandro Piad-Morffis",
-        "Yoan Guitérrez",
-        "Suilán Estévez-Velarde",
-        "Rafael Muñoz"
-      ],
-      "venue": "Clinical Natural Language Processing Workshop (ClinicalNLP)",
-      "type": "conference paper",
-      "url": "https://doi.org/10.18653/v1/w19-1910"
     },
     {
       "title": "Active Learning for Assisted Corpus Construction: A Case Study in Knowledge Discovery from Biomedical Text",
@@ -235,6 +221,20 @@
       "venue": "International conference Recent advances in natural language processing",
       "type": "conference paper",
       "url": "https://doi.org/10.26615/978-954-452-072-4_026"
+    },
+    {
+      "title": "A General-Purpose Annotation Model for Knowledge Discovery: Case Study in",
+      "year": 2019,
+      "citations": 8,
+      "authors": [
+        "Alejandro Piad-Morffis",
+        "Yoan Guitérrez",
+        "Suilán Estévez-Velarde",
+        "Rafael Muñoz"
+      ],
+      "venue": "Clinical Natural Language Processing Workshop (ClinicalNLP)",
+      "type": "conference paper",
+      "url": "https://doi.org/10.18653/v1/w19-1910"
     },
     {
       "title": "How Mathematical Approaches Could Help Decision-Making to Epidemic Control? The Successful Experience against COVID-19 in Cuba",
