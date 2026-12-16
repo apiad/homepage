@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T22:03:58.308Z",
+  "generated_at": "2026-12-16T00:57:06.302Z",
   "repos": {
     "syalia-srl/beaver": {
       "desc": "All-in-one, pure-python, embedded database for relational data, documents, vectors, graphs, and events based on SQlite.",
@@ -100,6 +100,19 @@
       "url": "https://openalex.org/W2894315785"
     },
     {
+      "title": "A corpus to support eHealth Knowledge Discovery technologies",
+      "year": 2019,
+      "citations": 25,
+      "authors": [
+        "Alejandro Piad-Morffis",
+        "Yoan Gutiérrez",
+        "Rafael Muñoz"
+      ],
+      "venue": "Journal of Biomedical Informatics",
+      "type": "article",
+      "url": "https://doi.org/10.1016/j.jbi.2019.103172"
+    },
+    {
       "title": "Evolution strategies with thresheld convergence",
       "year": 2015,
       "citations": 25,
@@ -113,19 +126,6 @@
       "venue": "IEEE Congress on Evolutionary Computation (CEC)",
       "type": "conference paper",
       "url": "https://doi.org/10.1109/cec.2015.7257143"
-    },
-    {
-      "title": "A corpus to support eHealth Knowledge Discovery technologies",
-      "year": 2019,
-      "citations": 24,
-      "authors": [
-        "Alejandro Piad-Morffis",
-        "Yoan Gutiérrez",
-        "Rafael Muñoz"
-      ],
-      "venue": "Journal of Biomedical Informatics",
-      "type": "article",
-      "url": "https://doi.org/10.1016/j.jbi.2019.103172"
     },
     {
       "title": "Overview of the eHealth Knowledge Discovery Challenge at IberLEF 2021",
