@@ -1,11 +1,23 @@
 {
-  "generated_at": "2026-12-17T11:29:43.656Z",
+  "generated_at": "2026-12-18T10:58:55.492Z",
   "repos": {
     "syalia-srl/beaver": {
       "desc": "All-in-one, pure-python, embedded database for relational data, documents, vectors, graphs, and events based on SQlite.",
       "lang": "Python",
       "stars": 38,
       "forks": 12
+    },
+    "apiad/codesmells": {
+      "desc": "",
+      "lang": "Python",
+      "stars": 0,
+      "forks": 0
+    },
+    "apiad/illiterate": {
+      "desc": "Unobtrusive literate programming experience for pragmatists",
+      "lang": "Rust",
+      "stars": 20,
+      "forks": 3
     },
     "gia-uh/argo": {
       "desc": "Agent-based Reasoning, Governance, and Orchestration",
@@ -29,18 +41,6 @@
       "desc": "A Python library for context engineering.",
       "lang": "Python",
       "stars": 5,
-      "forks": 3
-    },
-    "apiad/codesmells": {
-      "desc": "",
-      "lang": "Python",
-      "stars": 0,
-      "forks": 0
-    },
-    "apiad/illiterate": {
-      "desc": "Unobtrusive literate programming experience for pragmatists",
-      "lang": "Rust",
-      "stars": 20,
       "forks": 3
     }
   },
@@ -191,7 +191,7 @@
     {
       "title": "TASS 2018: The Strength of Deep Learning in Language Understanding Tasks",
       "year": 2019,
-      "citations": 9,
+      "citations": 10,
       "authors": [
         "Manuel Carlos Díaz–Galiano",
         "Miguel Ángel García Cumbreras",
