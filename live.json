@@ -1,11 +1,23 @@
 {
-  "generated_at": "2026-12-20T10:38:18.178Z",
+  "generated_at": "2026-12-21T12:44:14.659Z",
   "repos": {
     "syalia-srl/beaver": {
       "desc": "All-in-one, pure-python, embedded database for relational data, documents, vectors, graphs, and events based on SQlite.",
       "lang": "Python",
       "stars": 38,
       "forks": 12
+    },
+    "apiad/codesmells": {
+      "desc": "",
+      "lang": "Python",
+      "stars": 0,
+      "forks": 0
+    },
+    "apiad/illiterate": {
+      "desc": "Unobtrusive literate programming experience for pragmatists",
+      "lang": "Rust",
+      "stars": 20,
+      "forks": 3
     },
     "gia-uh/argo": {
       "desc": "Agent-based Reasoning, Governance, and Orchestration",
@@ -29,18 +41,6 @@
       "desc": "A Python library for context engineering.",
       "lang": "Python",
       "stars": 5,
-      "forks": 3
-    },
-    "apiad/codesmells": {
-      "desc": "",
-      "lang": "Python",
-      "stars": 0,
-      "forks": 0
-    },
-    "apiad/illiterate": {
-      "desc": "Unobtrusive literate programming experience for pragmatists",
-      "lang": "Rust",
-      "stars": 20,
       "forks": 3
     }
   },
@@ -146,7 +146,7 @@
     {
       "title": "Applying Human-in-the-Loop to construct a dataset for determining content reliability to combat fake news",
       "year": 2023,
-      "citations": 21,
+      "citations": 22,
       "authors": [
         "Alba Bonet-Jover",
         "Robiert Sepúlveda-Torres",
