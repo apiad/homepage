@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T12:02:23.141Z",
+  "generated_at": "2026-12-24T12:11:15.420Z",
   "repos": {
     "syalia-srl/beaver": {
       "desc": "All-in-one, pure-python, embedded database for relational data, documents, vectors, graphs, and events based on SQlite.",
@@ -308,7 +308,7 @@
         "Josval Díaz",
         "Romina Eramo"
       ],
-      "venue": "Communications in computer and information science",
+      "venue": "Communications in Computer and Information Science",
       "type": "conference paper",
       "url": "https://doi.org/10.1007/978-3-030-52485-2_15"
     },
