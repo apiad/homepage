@@ -1,23 +1,11 @@
 {
-  "generated_at": "2026-12-26T11:29:51.627Z",
+  "generated_at": "2026-12-27T11:38:21.923Z",
   "repos": {
     "syalia-srl/beaver": {
       "desc": "All-in-one, pure-python, embedded database for relational data, documents, vectors, graphs, and events based on SQlite.",
       "lang": "Python",
       "stars": 38,
       "forks": 12
-    },
-    "apiad/codesmells": {
-      "desc": "",
-      "lang": "Python",
-      "stars": 0,
-      "forks": 0
-    },
-    "apiad/illiterate": {
-      "desc": "Unobtrusive literate programming experience for pragmatists",
-      "lang": "Rust",
-      "stars": 20,
-      "forks": 3
     },
     "gia-uh/argo": {
       "desc": "Agent-based Reasoning, Governance, and Orchestration",
@@ -41,6 +29,18 @@
       "desc": "A Python library for context engineering.",
       "lang": "Python",
       "stars": 5,
+      "forks": 3
+    },
+    "apiad/codesmells": {
+      "desc": "",
+      "lang": "Python",
+      "stars": 0,
+      "forks": 0
+    },
+    "apiad/illiterate": {
+      "desc": "Unobtrusive literate programming experience for pragmatists",
+      "lang": "Rust",
+      "stars": 20,
       "forks": 3
     }
   },
